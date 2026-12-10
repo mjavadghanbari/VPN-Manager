@@ -1,0 +1,21 @@
+[Unit]
+Description=VPN Quota Check Timer
+Documentation=file:///opt/vpn-manager/docs/
+Requires=vpn-quota.service
+
+[Timer]
+# هر دقیقه یک بار چک کن
+OnBootSec=1min
+OnUnitActiveSec=1min
+
+# دقت تایمر (به طور همزمان اجرا نشود)
+AccuracySec=1s
+
+# اگر system خاموش بود، هنگام روشن شدن اجرا کن
+Persistent=true
+
+# حداکثر تاخیر برای جلوگیری از spike
+RandomizedDelaySec=30s
+
+[Install]
+WantedBy=timers.target

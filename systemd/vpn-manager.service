@@ -1,0 +1,60 @@
+[Unit]
+Description=VPN Manager Web Panel
+Documentation=file:///opt/vpn-manager/docs/
+After=network.target
+Wants=vpn-quota.timer
+
+[Service]
+Type=simple
+User=vpnmgr
+Group=vpnmgr
+WorkingDirectory=/opt/vpn-manager
+
+# متغیرهای محیط
+EnvironmentFile=/opt/vpn-manager/.env
+Environment="PYTHONUNBUFFERED=1"
+
+# دستور اجرا
+ExecStart=/usr/bin/python3 -m uvicorn app.main:app \
+    --host 0.0.0.0 \
+    --port 8080 \
+    --workers 4 \
+    --access-log
+
+# اگر متوقف شود، دوباره شروع کن
+Restart=always
+RestartSec=10
+
+# حداکثر تاخیر شروع
+StartLimitInterval=60
+StartLimitBurst=3
+
+# سقف منابع
+LimitNOFILE=65535
+LimitNPROC=65535
+
+# مدت زمان پیش از کشتن سخت
+TimeoutStopSec=30
+
+# Log
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=vpn-manager
+
+# امنیت
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+
+# اجازه دسترسی به فایل‌های مورد نیاز
+ReadWritePaths=/opt/vpn-manager/data:/opt/vpn-manager/app.log:/opt/vpn-manager/backup
+
+[Install]
+WantedBy=multi-user.target

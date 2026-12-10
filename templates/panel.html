@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت VPN</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <div class="login-box">
+                <h1>🔐 پنل مدیریت VPN</h1>
+                <p class="subtitle">ورود به سیستم</p>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">نام کاربری</label>
+                        <input type="text" id="username" name="username" required autofocus>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">رمز عبور</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">ورود</button>
+                    
+                    <div id="loginError" class="error-message" style="display: none;"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Panel -->
+    <div id="mainPanel" class="screen">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🌐 پنل مدیریت VPN</h1>
+                <div class="header-actions">
+                    <span id="adminUsername" class="username"></span>
+                    <button id="logoutBtn" class="btn btn-secondary btn-sm">خروج</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="statTotalUsers">-</div>
+                    <div class="stat-label">کاربران</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="statActiveUsers">-</div>
+                    <div class="stat-label">فعال</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📡</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="statInbounds">-</div>
+                    <div class="stat-label">Inbounds</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📤</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="statOutbounds">-</div>
+                    <div class="stat-label">Outbounds</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💾</div>
+                <div class="stat-content">
+                    <div class="stat-value" id="statTraffic">-</div>
+                    <div class="stat-label">ترافیک کل (GB)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab active" data-tab="users">👥 کاربران</button>
+            <button class="tab" data-tab="inbounds">📡 Inbounds</button>
+            <button class="tab" data-tab="outbounds">📤 Outbounds</button>
+            <button class="tab" data-tab="system">⚙️ سیستم</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Users Tab -->
+            <div id="usersTab" class="tab-content active">
+                <div class="tab-header">
+                    <h2>مدیریت کاربران</h2>
+                    <button id="addUserBtn" class="btn btn-primary">➕ کاربر جدید</button>
+                </div>
+
+                <div class="search-bar">
+                    <input type="text" id="userSearch" placeholder="🔍 جستجو در کاربران...">
+                </div>
+
+                <div id="usersTableContainer">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>نام کاربری</th>
+                                <th>کوتا (GB)</th>
+                                <th>مصرف (GB)</th>
+                                <th>انقضا</th>
+                                <th>وضعیت</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <tr>
+                                <td colspan="6" class="loading">در حال بارگذاری...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Inbounds Tab -->
+            <div id="inboundsTab" class="tab-content">
+                <div class="tab-header">
+                    <h2>مدیریت Inbounds</h2>
+                    <button id="addInboundBtn" class="btn btn-primary">➕ Inbound جدید</button>
+                </div>
+
+                <div id="inboundsContainer">
+                    <div class="loading">در حال بارگذاری...</div>
+                </div>
+            </div>
+
+            <!-- Outbounds Tab -->
+            <div id="outboundsTab" class="tab-content">
+                <div class="tab-header">
+                    <h2>مدیریت Outbounds</h2>
+                    <button id="addOutboundBtn" class="btn btn-primary">➕ Outbound جدید</button>
+                </div>
+
+                <div id="outboundsContainer">
+                    <div class="loading">در حال بارگذاری...</div>
+                </div>
+            </div>
+
+            <!-- System Tab -->
+            <div id="systemTab" class="tab-content">
+                <div class="tab-header">
+                    <h2>مدیریت سیستم</h2>
+                </div>
+
+                <div class="system-actions">
+                    <button id="createBackupBtn" class="btn btn-success">💾 ایجاد بکاپ</button>
+                    <button id="viewLogsBtn" class="btn btn-info">📋 مشاهده لاگ‌ها</button>
+                </div>
+
+                <div id="systemInfo" class="info-box">
+                    <h3>اطلاعات سیستم</h3>
+                    <div id="systemDetails">در حال بارگذاری...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Container -->
+    <div id="modalContainer" class="modal-overlay" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">عنوان</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" style="display: none;"></div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

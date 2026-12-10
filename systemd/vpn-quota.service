@@ -1,0 +1,45 @@
+[Unit]
+Description=VPN Quota Management Service
+Documentation=file:///opt/vpn-manager/docs/
+After=network.target vpn-manager.service
+Wants=vpn-quota.timer
+
+[Service]
+Type=oneshot
+User=vpnmgr
+Group=vpnmgr
+WorkingDirectory=/opt/vpn-manager
+
+# متغیرهای محیط
+EnvironmentFile=/opt/vpn-manager/.env
+Environment="PYTHONUNBUFFERED=1"
+
+# دستور اجرا - بررسی و به‌روزرسانی کوتا کاربران
+ExecStart=/usr/bin/python3 -c "\
+import sys; sys.path.insert(0, '/opt/vpn-manager');\
+from app.db import init_db, get_connection;\
+from app.services.accounting import check_and_update_quotas;\
+conn = get_connection();\
+check_and_update_quotas(conn);\
+conn.close()\
+"
+
+# سقف منابع
+LimitNOFILE=65535
+
+# Log
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=vpn-quota
+
+# امنیت
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+# اجازه دسترسی به پایگاه داده
+ReadWritePaths=/opt/vpn-manager/data
+
+[Install]
+WantedBy=multi-user.target
